@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kereta Siswa: kereta sewa untuk pelajar</title>
+  <meta name="description" content="Tempah kereta sewa untuk pelajar. Pilih tarikh, lihat kereta yang ada dan jumlah bayaran termasuk deposit.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Terus ke kandungan</a>
+  <p id="announcement" class="announcement" hidden></p>
+  <header class="top wrap">
+    <a class="plate brand" href="/" data-site-name>Kereta Siswa</a>
+    <nav>
+      <a href="/">Tempah kereta</a>
+      <a href="/semak" data-needs="status_check">Semak tempahan</a>
+    </nav>
+  </header>
+  <main id="main">
+    <form id="booking" novalidate>
+      <section class="hero">
+        <div class="wrap">
+          <div class="sign gantry">
+            <h1>Sewa kereta untuk balik kampung, trip atau urusan kampus</h1>
+            <div class="dates">
+              <fieldset>
+                <legend>Ambil kereta</legend>
+                <input type="date" name="pickup_date" id="pickup_date" aria-label="Tarikh ambil" aria-describedby="dates-note">
+                <select name="pickup_time" id="pickup_time" aria-label="Masa ambil"></select>
+              </fieldset>
+              <fieldset>
+                <legend>Pulang kereta</legend>
+                <input type="date" name="return_date" id="return_date" aria-label="Tarikh pulang" aria-describedby="dates-note">
+                <select name="return_time" id="return_time" aria-label="Masa pulang"></select>
+              </fieldset>
+            </div>
+            <p class="sign-foot"><strong id="days-line" aria-live="polite"></strong> <span id="discount-line"></span></p>
+            <p id="dates-note" class="sign-error" role="alert"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="road" aria-labelledby="lot-title">
+        <div class="wrap">
+          <h2 id="lot-title">Pilih kereta</h2>
+          <p id="car-note" class="road-error" role="alert"></p>
+          <div id="lot" class="lot" role="radiogroup" aria-labelledby="lot-title"><p class="lot-message">Memuatkan kereta…</p></div>
+        </div>
+      </section>
+
+      <div class="wrap details">
+        <div class="groups">
+          <section>
+            <h2>Perjalanan</h2>
+            <div class="fields">
+              <div class="field wide">
+                <label for="destination">Destinasi</label>
+                <input name="destination" id="destination" maxlength="120" aria-describedby="destination-note">
+                <p class="note" id="destination-note" data-hint="Bandar atau tempat paling jauh yang akan dituju.">Bandar atau tempat paling jauh yang akan dituju.</p>
+              </div>
+              <div class="field">
+                <label for="pickup_location">Lokasi ambil kereta</label>
+                <select name="pickup_location" id="pickup_location" aria-describedby="pickup_location-note"><option value="">Pilih lokasi</option></select>
+                <p class="note" id="pickup_location-note"></p>
+              </div>
+              <div class="field">
+                <label for="dropoff_location">Lokasi pulang kereta</label>
+                <select name="dropoff_location" id="dropoff_location" aria-describedby="dropoff_location-note"><option value="">Pilih lokasi</option></select>
+                <p class="note" id="dropoff_location-note"></p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2>Penyewa</h2>
+            <div class="fields">
+              <div class="field">
+                <label for="name">Nama penuh</label>
+                <input name="name" id="name" autocomplete="name" maxlength="120" aria-describedby="name-note">
+                <p class="note" id="name-note" data-hint="Seperti dalam lesen memandu.">Seperti dalam lesen memandu.</p>
+              </div>
+              <div class="field">
+                <label for="phone">Nombor telefon</label>
+                <input name="phone" id="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="phone-note">
+                <p class="note" id="phone-note" data-hint="Contoh: 012-345 6789">Contoh: 012-345 6789</p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2>Lesen memandu</h2>
+            <div class="fields">
+              <div class="field">
+                <label for="licence_no">Nombor lesen</label>
+                <input name="licence_no" id="licence_no" autocomplete="off" maxlength="30" aria-describedby="licence_no-note">
+                <p class="note" id="licence_no-note"></p>
+              </div>
+              <div class="field">
+                <label for="licence_class">Jenis lesen</label>
+                <select name="licence_class" id="licence_class" aria-describedby="licence_class-note">
+                  <option value="">Pilih jenis</option>
+                  <option value="D">Penuh, kelas D (manual dan auto)</option>
+                  <option value="DA">Penuh, kelas DA (auto sahaja)</option>
+                  <option value="P-D">Percubaan P, kelas D</option>
+                  <option value="P-DA">Percubaan P, kelas DA (auto sahaja)</option>
+                  <option value="IDP">Lesen antarabangsa (IDP)</option>
+                </select>
+                <p class="note" id="licence_class-note"></p>
+              </div>
+              <div class="field">
+                <label for="licence_expiry">Tarikh tamat lesen</label>
+                <input type="date" name="licence_expiry" id="licence_expiry" aria-describedby="licence_expiry-note">
+                <p class="note" id="licence_expiry-note" data-hint="Lesen mesti sah sehingga hari kereta dipulangkan.">Lesen mesti sah sehingga hari kereta dipulangkan.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="extra" hidden>
+            <h2>Maklumat tambahan</h2>
+            <div class="fields" id="extra-fields"></div>
+          </section>
+        </div>
+
+        <aside class="checkout" aria-label="Ringkasan tempahan">
+          <div class="sign trip" id="summary"></div>
+          <div class="field check">
+            <input type="checkbox" name="consent" id="consent" aria-describedby="consent-note">
+            <label for="consent">Maklumat saya betul, dan saya setuju ia digunakan untuk urusan sewaan ini.</label>
+            <p class="note" id="consent-note"></p>
+          </div>
+          <button type="submit" class="button">Hantar tempahan</button>
+          <p class="form-message" role="alert"></p>
+        </aside>
+      </div>
+    </form>
+  </main>
+  <footer class="foot wrap">
+    <p><span data-site-name>Kereta Siswa</span>. Kereta sewa untuk pelajar.</p>
+    <p><a href="/owner">Owner</a> <a href="/developer">Developer</a></p>
+  </footer>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

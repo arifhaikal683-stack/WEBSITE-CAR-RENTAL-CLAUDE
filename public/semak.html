@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semak tempahan | Kereta Siswa</title>
+  
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Terus ke kandungan</a>
+  <p id="announcement" class="announcement" hidden></p>
+  <header class="top wrap">
+    <a class="plate brand" href="/" data-site-name>Kereta Siswa</a>
+    <nav>
+      <a href="/">Tempah kereta</a>
+      <a href="/semak" data-needs="status_check">Semak tempahan</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap narrow-top">
+    <h1>Semak tempahan</h1>
+    <form id="check" class="check-form" novalidate>
+      <div class="field">
+        <label for="ref">Nombor rujukan</label>
+        <input name="ref" id="ref" autocomplete="off" maxlength="20" aria-describedby="ref-note">
+        <p class="note" id="ref-note" data-hint="Bermula dengan SW-">Bermula dengan SW-</p>
+      </div>
+      <div class="field">
+        <label for="phone">Nombor telefon</label>
+        <input name="phone" id="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="phone-note">
+        <p class="note" id="phone-note" data-hint="Nombor yang digunakan semasa menempah">Nombor yang digunakan semasa menempah</p>
+      </div>
+      <button type="submit" class="button">Semak tempahan</button>
+      <p class="form-message" role="alert"></p>
+    </form>
+    <div id="result" class="result"></div>
+  </main>
+  <footer class="foot wrap">
+    <p><span data-site-name>Kereta Siswa</span>. Kereta sewa untuk pelajar.</p>
+    <p><a href="/owner">Owner</a> <a href="/developer">Developer</a></p>
+  </footer>
+  <script type="module" src="/js/semak.js"></script>
+</body>
+</html>

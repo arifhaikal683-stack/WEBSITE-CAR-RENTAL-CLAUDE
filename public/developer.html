@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer | Kereta Siswa</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/panel.css">
+</head>
+<body class="panel developer">
+  <header class="panel-top">
+    <div class="wrap">
+      <p class="panel-name">Developer</p>
+      <nav id="tabs" hidden>
+        <a href="#kawalan">Kawalan</a>
+        <a href="#feature">Feature</a>
+        <a href="#sistem">Sistem</a>
+        <a href="#log">Log aktiviti</a>
+      </nav>
+      <p class="panel-links"><a href="/">Lihat laman</a> <button type="button" id="logout" class="link" hidden>Log keluar</button></p>
+    </div>
+  </header>
+  <main class="wrap panel-main">
+    <form id="login" class="login" novalidate hidden>
+      <h1>Log masuk</h1>
+      <div class="field">
+        <label for="login-password">Kata laluan</label>
+        <input type="password" name="password" id="login-password" autocomplete="current-password" aria-describedby="login-password-note">
+        <p class="note" id="login-password-note"></p>
+      </div>
+      <button type="submit" class="button">Log masuk</button>
+      <p class="form-message" role="alert"></p>
+    </form>
+    <div id="view" hidden></div>
+  </main>
+  <p id="toast" class="toast" role="status"></p>
+  <script type="module" src="/js/developer.js"></script>
+</body>
+</html>
